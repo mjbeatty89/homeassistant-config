@@ -144,3 +144,83 @@
     device_class: connectivity
     payload_on: 1
     payload_off: 0
+  # Binary Sensor Helpers for Motion, Proximity, and Occupancy Sensors
+  - platform: template
+    sensors:
+      # Motion/Occupancy Sensor Helpers
+      helper_living_room_occupancy:
+        friendly_name: "Living Room Occupancy Helper"
+        device_class: occupancy
+        value_template: >-
+          {{ is_state('binary_sensor.motion_sensor_158d00016daecc', 'on') }}
+
+      helper_master_occupancy:
+        friendly_name: "Master Occupancy Helper"
+        device_class: occupancy
+        value_template: >-
+          {{ is_state('binary_sensor.motion_sensor_158d00016c53bf', 'on') }}
+
+      helper_upstairs_occupancy:
+        friendly_name: "Upstairs Occupancy Helper"
+        device_class: occupancy
+        value_template: >-
+          {{ is_state('binary_sensor.motion_sensor_158d00016612af', 'on') }}
+
+      helper_guest_room_occupancy:
+        friendly_name: "Guest Room Occupancy Helper"
+        device_class: occupancy
+        value_template: >-
+          {{ is_state('binary_sensor.motion_sensor_158d0001a1f2ab', 'on') }}
+
+      # Camera Motion Sensor Helpers
+      helper_backyard_motion:
+        friendly_name: "Backyard Motion Helper"
+        device_class: motion
+        value_template: >-
+          {{ is_state('binary_sensor.backyard_motion', 'on') }}
+
+      helper_driveway_motion:
+        friendly_name: "Driveway Motion Helper"
+        device_class: motion
+        value_template: >-
+          {{ is_state('binary_sensor.driveway_motion', 'on') }}
+
+      helper_patio_motion:
+        friendly_name: "Patio Motion Helper"
+        device_class: motion
+        value_template: >-
+          {{ is_state('binary_sensor.patio_motion', 'on') }}
+
+      helper_porch_motion:
+        friendly_name: "Porch Motion Helper"
+        device_class: motion
+        value_template: >-
+          {{ is_state('binary_sensor.porch_motion', 'on') }}
+
+      # Ring Doorbell Motion Helper
+      helper_front_door_motion:
+        friendly_name: "Front Door Motion Helper"
+        device_class: motion
+        value_template: >-
+          {{ is_state('binary_sensor.ring_front_door_motion', 'on') or is_state('binary_sensor.front_door_motion_2', 'on') }}
+
+      # Proximity Sensor Helpers (nearby = within 5 miles)
+      helper_alok_nearby:
+        friendly_name: "Alok Nearby Helper"
+        device_class: presence
+        value_template: >-
+          {% if states('proximity.alok') not in ['unknown', 'unavailable'] %}
+            {{ states('proximity.alok') | float(default=999) < 5 }}
+          {% else %}
+            false
+          {% endif %}
+
+      helper_rashmi_nearby:
+        friendly_name: "Rashmi Nearby Helper"
+        device_class: presence
+        value_template: >-
+          {% if states('proximity.rashmi') not in ['unknown', 'unavailable'] %}
+            {{ states('proximity.rashmi') | float(default=999) < 5 }}
+          {% else %}
+            false
+          {% endif %}
