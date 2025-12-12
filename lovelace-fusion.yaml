@@ -1,0 +1,430 @@
+# Fusion Auto-Generated Dashboard
+# Clean, modern, auto-organized by room
+
+title: Fusion Rooms
+icon: mdi:view-dashboard
+
+views:
+  # Overview
+  - title: Overview
+    icon: mdi:home
+    path: overview
+    type: sections
+    cards:
+      - type: heading
+        heading: Welcome Home
+        icon: mdi:home-heart
+
+      # Auto-generated entities grouped by area
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Quick Controls
+          show_header_toggle: false
+        filter:
+          include:
+            - domain: light
+              options:
+                type: custom:slider-entity-row
+                toggle: true
+            - domain: switch
+              options:
+                type: toggle
+          exclude:
+            - state: unavailable
+        sort:
+          method: name
+
+  # Living Room
+  - title: Living Room
+    icon: mdi:sofa
+    path: living-room
+    cards:
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Living Room Lights
+          show_header_toggle: true
+        filter:
+          include:
+            - entity_id: "*living*room*"
+              domain: light
+              options:
+                type: custom:slider-entity-row
+                toggle: true
+          exclude:
+            - state: unavailable
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Living Room Devices
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*living*room*"
+              domain: media_player
+            - entity_id: "*living*room*"
+              domain: switch
+            - entity_id: "*living*room*"
+              domain: sensor
+              options:
+                secondary_info: last-changed
+          exclude:
+            - state: unavailable
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Living Room Climate
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*living*room*"
+              domain: climate
+            - entity_id: "*living*room*temp*"
+            - entity_id: "*living*room*humid*"
+          exclude:
+            - state: unavailable
+
+  # Master Bedroom
+  - title: Master Bedroom
+    icon: mdi:bed-king
+    path: master
+    cards:
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Master Bedroom Lights
+          show_header_toggle: true
+        filter:
+          include:
+            - entity_id: "*master*"
+              domain: light
+              options:
+                type: custom:slider-entity-row
+                toggle: true
+          exclude:
+            - state: unavailable
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Master Bedroom Devices
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*master*"
+              domain: media_player
+            - entity_id: "*master*"
+              domain: binary_sensor
+              options:
+                secondary_info: last-changed
+          exclude:
+            - state: unavailable
+
+      - type: custom:simple-thermostat
+        entity: climate.master_homekit
+        control:
+          hvac: true
+        sensors:
+          - entity: sensor.bedroom_humidity
+            name: Humidity
+          - entity: sensor.master_remote_temperature
+            name: Temperature
+
+  # Study
+  - title: Study
+    icon: mdi:desk
+    path: study
+    cards:
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Study Devices
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*study*"
+          exclude:
+            - state: unavailable
+
+      - type: entities
+        title: Study Climate
+        show_header_toggle: false
+        entities:
+          - entity: sensor.temperature_158d0001ab3b2b
+            name: Temperature
+          - entity: sensor.humidity_158d0001ab3b2b
+            name: Humidity
+          - entity: sensor.pressure_158d0001ab3b2b
+            name: Pressure
+          - entity: switch.study_fan
+            name: Closet Fan
+
+  # Kids Room
+  - title: Kids Room
+    icon: mdi:human-child
+    path: kids-room
+    cards:
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Kids Room Lights
+          show_header_toggle: true
+        filter:
+          include:
+            - entity_id: "*kids*room*"
+              domain: light
+              options:
+                type: custom:slider-entity-row
+                toggle: true
+          exclude:
+            - state: unavailable
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Kids Room Devices
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*kids*"
+            - entity_id: "*arnav*"
+          exclude:
+            - state: unavailable
+            - domain: device_tracker
+
+  # Kitchen
+  - title: Kitchen
+    icon: mdi:silverware-fork-knife
+    path: kitchen
+    cards:
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Kitchen Lights
+          show_header_toggle: true
+        filter:
+          include:
+            - entity_id: "*kitchen*"
+              domain: light
+              options:
+                type: custom:slider-entity-row
+                toggle: true
+          exclude:
+            - state: unavailable
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Kitchen Sensors
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*kitchen*"
+              domain: binary_sensor
+              options:
+                secondary_info: last-changed
+            - entity_id: "*kitchen*"
+              domain: camera
+          exclude:
+            - state: unavailable
+
+  # Garage
+  - title: Garage
+    icon: mdi:garage
+    path: garage
+    cards:
+      - type: entities
+        title: Garage Controls
+        show_header_toggle: false
+        entities:
+          - entity: cover.garagedoor
+            name: Garage Door
+          - entity: light.lifx5
+            name: Garage Light
+            type: custom:slider-entity-row
+            toggle: true
+          - entity: camera.garage
+            name: Garage Camera
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Garage Sensors
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*garage*"
+              domain: binary_sensor
+              options:
+                secondary_info: last-changed
+          exclude:
+            - state: unavailable
+
+  # Cameras
+  - title: Cameras
+    icon: mdi:cctv
+    path: cameras
+    cards:
+      - type: custom:auto-entities
+        card:
+          type: grid
+          columns: 2
+        filter:
+          include:
+            - domain: camera
+          exclude:
+            - entity_id: "*grafana*"
+            - entity_id: "*meteogram*"
+            - entity_id: "*worldtime*"
+            - entity_id: "*bloom*"
+        card_param: cards
+        card:
+          type: picture-entity
+          show_name: true
+          show_state: false
+          camera_view: auto
+
+  # Climate
+  - title: Climate
+    icon: mdi:thermostat
+    path: climate
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: custom:simple-thermostat
+            entity: climate.downstairs
+            control:
+              hvac: true
+            sensors:
+              - entity: sensor.downstairs_humidity
+                name: Humidity
+              - entity: sensor.downstairsthermoper
+                name: Operation
+
+          - type: custom:simple-thermostat
+            entity: climate.upstairs
+            control:
+              hvac: true
+            sensors:
+              - entity: sensor.upstairs_humidity
+                name: Humidity
+              - entity: sensor.upstairsthermoper
+                name: Operation
+
+          - type: custom:simple-thermostat
+            entity: climate.master_homekit
+            control:
+              hvac: true
+            sensors:
+              - entity: sensor.bedroom_humidity
+                name: Humidity
+              - entity: sensor.masterthermoper
+                name: Operation
+
+  # Security
+  - title: Security
+    icon: mdi:shield-home
+    path: security
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: alarm-panel
+            entity: alarm_control_panel.abode_homekit
+            name: Abode
+            states:
+              - arm_home
+              - arm_away
+
+          - type: alarm-panel
+            entity: alarm_control_panel.aarlo_arlohome
+            name: Aarlo
+            states:
+              - arm_home
+              - arm_away
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Door Sensors
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*door*"
+              domain: binary_sensor
+              options:
+                secondary_info: last-changed
+          exclude:
+            - state: unavailable
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Motion Sensors
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*motion*"
+              domain: binary_sensor
+              options:
+                secondary_info: last-changed
+          exclude:
+            - state: unavailable
+
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: Water Leak Sensors
+          show_header_toggle: false
+        filter:
+          include:
+            - entity_id: "*water*leak*"
+              domain: binary_sensor
+              options:
+                secondary_info: last-changed
+          exclude:
+            - state: unavailable
+
+  # All Lights
+  - title: All Lights
+    icon: mdi:lightbulb-group
+    path: lights
+    cards:
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: All Lights
+          show_header_toggle: true
+        filter:
+          include:
+            - domain: light
+              options:
+                type: custom:slider-entity-row
+                toggle: true
+          exclude:
+            - state: unavailable
+        sort:
+          method: name
+
+  # All Switches
+  - title: Switches
+    icon: mdi:light-switch
+    path: switches
+    cards:
+      - type: custom:auto-entities
+        card:
+          type: entities
+          title: All Switches
+          show_header_toggle: false
+        filter:
+          include:
+            - domain: switch
+              options:
+                secondary_info: last-changed
+                state_color: true
+          exclude:
+            - state: unavailable
+        sort:
+          method: name

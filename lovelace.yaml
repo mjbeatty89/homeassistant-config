@@ -1,4 +1,7 @@
+  # Keep your custom dashboards in YAML mode while enabling UI dashboards
   mode: yaml
+
+  # Global resources for all dashboards
   resources:
     - url: /hacsfiles/weather-card/weather-card.js
       type: module
@@ -62,3 +65,29 @@
       type: module
     - url: /hacsfiles/uptime-card/uptime-card.js
       type: module
+
+  # Multiple dashboard support
+  dashboards:
+    # Your existing custom dashboard
+    lovelace-main:
+      mode: yaml
+      title: Main Dashboard
+      icon: mdi:home-assistant
+      show_in_sidebar: true
+      filename: ui-lovelace.yaml
+
+    # Auto-generated Fusion dashboard (YAML-based, organized by room)
+    lovelace-fusion:
+      mode: yaml
+      title: Fusion Rooms
+      icon: mdi:view-dashboard
+      show_in_sidebar: true
+      filename: lovelace-fusion.yaml
+
+    # UI-managed dashboard (for manual customization)
+    lovelace-custom:
+      mode: storage
+      title: Custom
+      icon: mdi:pencil
+      show_in_sidebar: true
+      require_admin: false
